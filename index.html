@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkyPulse — Weather App</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="bg-clear-day">
+
+  <div class="bg-overlay"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="app-wrapper">
+
+    <header class="header">
+      <div class="logo">
+        <i class="fa-solid fa-cloud-sun"></i>
+        <span>SkyPulse</span>
+      </div>
+      <div class="header-right">
+        <button class="unit-toggle" id="unitToggle">
+          <span id="unitLabel">°C / °F</span>
+        </button>
+        <button class="geo-btn" id="geoBtn" title="Use my location">
+          <i class="fa-solid fa-location-crosshairs"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="search-section">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search city, country..." autocomplete="off"/>
+        <button class="search-btn" id="searchBtn">Search</button>
+      </div>
+      <div class="search-history" id="searchHistory"></div>
+    </div>
+
+    <div class="loader" id="loader">
+      <div class="spinner"></div>
+      <p>Fetching weather data...</p>
+    </div>
+
+    <div class="error-box" id="errorBox">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <span id="errorMsg">City not found. Please try again.</span>
+    </div>
+
+    <main class="main-content" id="mainContent">
+
+      <section class="current-weather glass-card">
+        <div class="current-left">
+          <div class="city-info">
+            <h1 id="cityName">—</h1>
+            <p id="countryDate">—</p>
+          </div>
+          <div class="temp-display">
+            <img id="weatherIcon" src="" alt="weather icon"/>
+            <div>
+              <div class="temperature" id="temperature">—</div>
+              <div class="feels-like" id="feelsLike">Feels like —</div>
+            </div>
+          </div>
+          <div class="weather-desc" id="weatherDesc">—</div>
+        </div>
+        <div class="current-right">
+          <div class="stat-grid">
+            <div class="stat-item">
+              <i class="fa-solid fa-droplet"></i>
+              <div>
+                <span class="stat-label">Humidity</span>
+                <span class="stat-value" id="humidity">—</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <i class="fa-solid fa-wind"></i>
+              <div>
+                <span class="stat-label">Wind</span>
+                <span class="stat-value" id="windSpeed">—</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <i class="fa-solid fa-gauge-high"></i>
+              <div>
+                <span class="stat-label">Pressure</span>
+                <span class="stat-value" id="pressure">—</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <i class="fa-solid fa-eye"></i>
+              <div>
+                <span class="stat-label">Visibility</span>
+                <span class="stat-value" id="visibility">—</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <i class="fa-solid fa-sun"></i>
+              <div>
+                <span class="stat-label">Sunrise</span>
+                <span class="stat-value" id="sunrise">—</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <i class="fa-solid fa-moon"></i>
+              <div>
+                <span class="stat-label">Sunset</span>
+                <span class="stat-value" id="sunset">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="extra-row">
+        <div class="glass-card mini-card">
+          <div class="mini-title"><i class="fa-solid fa-radiation"></i> UV Index</div>
+          <div class="uv-bar-wrap">
+            <div class="uv-bar"><div class="uv-fill" id="uvFill"></div></div>
+            <span class="uv-value" id="uvValue">—</span>
+          </div>
+          <div class="uv-label" id="uvLabel">—</div>
+        </div>
+        <div class="glass-card mini-card">
+          <div class="mini-title"><i class="fa-solid fa-cloud-rain"></i> Precipitation</div>
+          <div class="precip-value" id="precipValue">—</div>
+          <div class="precip-label">Last 1 hour</div>
+        </div>
+        <div class="glass-card mini-card">
+          <div class="mini-title"><i class="fa-solid fa-temperature-half"></i> Min / Max</div>
+          <div class="minmax-value" id="minMaxValue">—</div>
+          <div class="precip-label">Today's range</div>
+        </div>
+        <div class="glass-card mini-card">
+          <div class="mini-title"><i class="fa-solid fa-water"></i> Dew Point</div>
+          <div class="precip-value" id="dewPoint">—</div>
+          <div class="precip-label">Current</div>
+        </div>
+      </section>
+
+      <section class="glass-card forecast-section">
+        <h2 class="section-title"><i class="fa-regular fa-clock"></i> Hourly Forecast</h2>
+        <div class="hourly-scroll" id="hourlyForecast"></div>
+      </section>
+
+      <section class="glass-card forecast-section">
+        <h2 class="section-title"><i class="fa-solid fa-calendar-days"></i> 5-Day Forecast</h2>
+        <div class="daily-grid" id="dailyForecast"></div>
+      </section>
+
+      <section class="extra-row">
+        <div class="glass-card compass-card">
+          <div class="mini-title"><i class="fa-solid fa-compass"></i> Wind Direction</div>
+          <div class="compass-wrap">
+            <div class="compass-ring">
+              <span class="dir n">N</span>
+              <span class="dir e">E</span>
+              <span class="dir s">S</span>
+              <span class="dir w">W</span>
+              <div class="compass-needle" id="compassNeedle"></div>
+            </div>
+          </div>
+          <div class="wind-dir-label" id="windDirLabel">—</div>
+        </div>
+        <div class="glass-card sun-card">
+          <div class="mini-title"><i class="fa-solid fa-sun"></i> Sun Arc</div>
+          <div class="sun-arc-wrap">
+            <svg viewBox="0 0 200 110" class="sun-svg">
+              <path d="M10,100 Q100,-20 190,100" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+              <path d="M10,100 Q100,-20 190,100" fill="none" stroke="url(#sunGrad)" stroke-width="3"
+                stroke-dasharray="300" stroke-dashoffset="300" id="sunArcPath"/>
+              <circle r="8" fill="#FFD700" id="sunDot">
+                <animateMotion dur="0s" repeatCount="1">
+                  <mpath href="#sunArcPath"/>
+                </animateMotion>
+              </circle>
+              <defs>
+                <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#FF6B35"/>
+                  <stop offset="100%" style="stop-color:#FFD700"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="sun-times">
+              <span id="sunriseLabel2">—</span>
+              <span id="sunsetLabel2">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>Powered by <a href="https://openweathermap.org" target="_blank">OpenWeatherMap</a> &nbsp;|&nbsp; SkyPulse © 2025</p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
